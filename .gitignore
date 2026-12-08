@@ -1,0 +1,11 @@
+# Power BI / Windows temporary files
+*.pbix.tmp
+*.pbit
+~$*
+*.lock
+Thumbs.db
+Desktop.ini
+
+# Local scratch / tooling
+*.log
+scratch/
