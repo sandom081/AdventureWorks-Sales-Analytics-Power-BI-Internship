@@ -1,0 +1,117 @@
+{
+  "slide_size": "16:9",
+  "slides": [
+    {
+      "layout": "title",
+      "title": "AdventureWorks Sales Analytics",
+      "subtitle": "An end-to-end Power BI project  |  Internship final presentation",
+      "notes": "Introduce yourself and the project in one sentence. This is a complete BI build from raw sample data to a working report, made entirely with free tools."
+    },
+    {
+      "layout": "title_content",
+      "title": "The problem",
+      "bullets": [
+        "Raw sales tables cannot answer business questions quickly",
+        "Stakeholders need: sales, profit, growth and trends in one view",
+        "Goal: a reusable report that turns source data into decisions",
+        "Constraint: no paid licences — no Azure Data Factory, no Power BI Pro"
+      ],
+      "notes": "Spend about 60 seconds here. Emphasise the constraint: everything had to be built with free software, which shaped the design."
+    },
+    {
+      "layout": "title_content",
+      "title": "Data and tools",
+      "bullets": [
+        "Source: AdventureWorks Sales.xlsx (Microsoft sample)",
+        "Seven related sheets: Sales, Sales Order, Sales Territory, Reseller, Date, Product, Customer",
+        "Power BI Desktop — import, model, report",
+        "Power Query — clean and type the data",
+        "DAX — 11 measures, including time intelligence",
+        "Tabular Editor 2 (free, open source) — model inspection"
+      ],
+      "notes": "Mention that the workbook is public and free, and that the whole stack would cost nothing to reproduce."
+    },
+    {
+      "layout": "title_content",
+      "title": "Design: star schema",
+      "bullets": [
+        "One fact table: Sales — order lines, quantities, prices, costs, sales amount",
+        "Six dimensions around it: Date, Product, Customer, Reseller, SalesOrder, SalesTerritory",
+        "Keys connect tables, not text — one-to-many relationships",
+        "Date marked as the official date table",
+        "Order date active; due and ship dates inactive for later use"
+      ],
+      "notes": "Use the diagram from docs/ARCHITECTURE.md if you have it on a slide. Explain why a star schema is faster and easier to filter than one big flat table."
+    },
+    {
+      "layout": "title_content",
+      "title": "DAX measures",
+      "bullets": [
+        "Core: Total Sales, Total Cost, Total Quantity",
+        "Profitability: Gross Margin, Margin %",
+        "Time intelligence: YTD Sales, Sales PY, YoY Growth %",
+        "Comparison: YTD Sales PY, YTD Growth %",
+        "Trend: Rolling 3M Avg"
+      ],
+      "notes": "Walk through the progression: start with SUM, then build ratios with DIVIDE, then add time intelligence. Do not read every formula — explain the idea."
+    },
+    {
+      "layout": "title_content",
+      "title": "A gotcha worth mentioning",
+      "bullets": [
+        "The date table is named Date",
+        "Date is also a built-in DAX function name",
+        "Unqualified Date[Date] caused a syntax error",
+        "Fix: always quote it as 'Date'[Date]",
+        "Also mark the table as a date table for time intelligence to work"
+      ],
+      "notes": "This is a good challenge to mention — it shows debugging, not just following instructions."
+    },
+    {
+      "layout": "title_content",
+      "title": "Report: executive summary",
+      "bullets": [
+        "Page 1 answers 'how are we doing?' at a glance",
+        "KPI visuals: Total Sales, YTD Sales, Margin %, YoY Growth %",
+        "Category table: sales by product category",
+        "Line chart: sales trend over time",
+        "Clicking a category cross-filters the whole page"
+      ],
+      "notes": "Switch to the live report here. Read the approximate numbers and click one category to show cross-filtering."
+    },
+    {
+      "layout": "title_content",
+      "title": "Demo and drill-through",
+      "bullets": [
+        "Product Details page shows product-level detail",
+        "Right-click a category on Page 1 to drill through",
+        "Shows Category, Product, Sales Amount and Total Sales",
+        "Refresh demonstrates the model is connected to the source"
+      ],
+      "notes": "Run the live demo. If drill-through is not configured yet, show the Product Details page directly and note it as a next step."
+    },
+    {
+      "layout": "title_content",
+      "title": "Challenges and learnings",
+      "bullets": [
+        "DAX name collision between the Date table and the DATE function",
+        "Duplicate tables from an initial double import; active model uses the renamed copies",
+        "External tooling could not write to the newest Power BI Desktop, so measures were entered in the UI",
+        "Learned: model design first, measures second, report last"
+      ],
+      "notes": "Be honest about obstacles and how you worked around them. This is often what evaluators remember."
+    },
+    {
+      "layout": "title_content",
+      "title": "Results and next steps",
+      "bullets": [
+        "Working model: 11 DAX measures, 2 report pages, 6 visuals on the summary page",
+        "Documentation: setup, architecture, user guide, presentation",
+        "Next: row-level security for regional managers",
+        "Next: SQL Server source with scheduled refresh",
+        "Next: publish to Power BI Service and record the demo"
+      ],
+      "notes": "Close by summarising what was delivered and what you would do with more time. Thank the audience."
+    }
+  ]
+}
